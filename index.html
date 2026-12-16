@@ -174,7 +174,7 @@ p{margin:0}
 </head>
 <body>
 <a class="atla" href="#icerik" data-en="Skip to content">İçeriğe geç</a>
-<div class="onizleme-rozet" aria-hidden="true">MainStreet Revamp · önizleme</div>
+<div class="onizleme-rozet" aria-hidden="true" lang="en">MainStreet Revamp · önizleme</div>
 
 <header class="ust">
   <div class="sar">
@@ -334,7 +334,7 @@ p{margin:0}
         <div class="fis-sag">
           <div>
             <span class="fis-no" data-en="Slip · H&amp;R Alaçatı">Fiş · H&amp;R Alaçatı</span>
-            <p class="fis-ozet" id="ozet">— gece<small id="ozet-alt">Tarihleri seçin</small></p>
+            <p class="fis-ozet" id="ozet">Kaç gece?<small id="ozet-alt">Giriş ve çıkış tarihini seçin</small></p>
           </div>
           <div>
             <a class="dugme dugme-ana" id="gonder" href="https://wa.me/905309047406?text=Merhaba%2C%20H%26R%20Ala%C3%A7at%C4%B1%27da%20yer%20ay%C4%B1rtmak%20istiyorum." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span data-en="Send on WhatsApp">WhatsApp'ta gönder</span></a>
@@ -400,8 +400,8 @@ p{margin:0}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.forEach(function(d){d.removeAttribute('open')})});
 
   var TEL='905309047406', DIL='tr';
-  var M={tr:{selam:"Merhaba, H&R Alaçatı'da yer ayırtmak istiyorum.",oda:'Oda: ',gir:'Giriş: ',cik:'Çıkış: ',gece:' gece',kisi:'Kişi: ',kisi2:' kişi',sec:'Tarihleri seçin'},
-         en:{selam:"Hello, I'd like to book a room at H&R Alaçatı.",oda:'Room: ',gir:'Check-in: ',cik:'Check-out: ',gece:' nights',kisi:'Guests: ',kisi2:' guests',sec:'Choose your dates'}};
+  var M={tr:{selam:"Merhaba, H&R Alaçatı'da yer ayırtmak istiyorum.",oda:'Oda: ',gir:'Giriş: ',cik:'Çıkış: ',gece:' gece',kisi:'Kişi: ',kisi2:' kişi',sec:'Giriş ve çıkış tarihini seçin',bos:'Kaç gece?'},
+         en:{selam:"Hello, I'd like to book a room at H&R Alaçatı.",oda:'Room: ',gir:'Check-in: ',cik:'Check-out: ',gece:' nights',kisi:'Guests: ',kisi2:' guests',sec:'Choose check-in and check-out',bos:'How many nights?'}};
   var oda=document.getElementById('oda'),gir=document.getElementById('giris'),cik=document.getElementById('cikis'),kisi=document.getElementById('kisi');
   var mesaj=document.getElementById('mesaj'),ozet=document.getElementById('ozet'),gonder=document.getElementById('gonder'),f=document.getElementById('fisForm');
   function bugun(g){var d=new Date();d.setDate(d.getDate()+(g||0));return d.toISOString().slice(0,10)}
@@ -414,7 +414,7 @@ p{margin:0}
     var s=[t.selam];if(oda.value)s.push(t.oda+oda.value);
     s.push(t.gir+tr(gir.value)+'  '+t.cik+tr(cik.value)+(gece?' ('+gece+t.gece+')':''));s.push(t.kisi+k);
     var m=s.join('\n');mesaj.textContent=m;
-    ozet.firstChild.nodeValue=(gece||'—')+t.gece;
+    ozet.firstChild.nodeValue=gece?(gece+t.gece):t.bos;
     document.getElementById('ozet-alt').textContent=gece?(k+t.kisi2):t.sec;
     gonder.href='https://wa.me/'+TEL+'?text='+encodeURIComponent(m);
   }
